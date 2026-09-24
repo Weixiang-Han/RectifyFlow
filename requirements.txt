@@ -1,0 +1,6 @@
+openai>=1.30
+PyYAML>=6.0
+psutil>=5.9
+nvidia-ml-py>=12.0
+
+# Install BFCL and ToolSandbox from their official repositories separately.

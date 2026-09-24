@@ -1,0 +1,81 @@
+# All relative paths are resolved from this file's directory.
+clients:
+  cloud:
+    provider: openai_compatible
+    model_name: ${RECTIFYFLOW_CLOUD_MODEL}
+    base_url: ${RECTIFYFLOW_CLOUD_BASE_URL}
+    api_key_env: RECTIFYFLOW_CLOUD_API_KEY
+    temperature: 0.0
+    max_tokens: 4200
+    timeout_seconds: 180
+    max_retries: 2
+    json_mode: true
+    min_interval_seconds: 21
+  local:
+    provider: ollama
+    model_name: ${RECTIFYFLOW_LOCAL_MODEL}
+    base_url: ${RECTIFYFLOW_LOCAL_BASE_URL}
+    api_key_env: ""
+    temperature: 0.0
+    max_tokens: 1800
+    timeout_seconds: 180
+    max_retries: 1
+    json_mode: true
+    prompt_suffix: /no_think
+  user_simulator:
+    provider: openai_compatible
+    model_name: ${RECTIFYFLOW_USER_MODEL}
+    base_url: ${RECTIFYFLOW_CLOUD_BASE_URL}
+    api_key_env: RECTIFYFLOW_CLOUD_API_KEY
+
+datasets:
+  bfcl:
+    repository_root: ${BFCL_ROOT}
+    data_root: ${BFCL_DATA_ROOT}
+    version: BFCL_v4
+    suite: data/bfcl_test.json
+    manifest: data/bfcl_test.json
+    full_task: true
+  toolsandbox:
+    repository_root: ${TOOLSANDBOX_ROOT}
+    scenario_manifest: data/toolsandbox_test.json
+    manifest: data/toolsandbox_test.json
+    exclude_rapidapi: true
+
+execution:
+  max_steps: 32
+  concurrency: 1
+  seed: 20260922
+
+method:
+  local_repair_attempts: 2
+  max_rectification_rounds: 4
+  patch_admission_attempts: 2
+  planner_format_attempts: 2
+  max_plan_actions: 32
+  segment_actions: 16
+  cloud_plan_max_tokens: 4200
+  cloud_patch_max_tokens: 4200
+  local_repair_max_tokens: 700
+  final_response_max_tokens: 700
+  direct_action_max_tokens: 1800
+  context_limits:
+    plan_chars: 0
+    history_items: 0
+    result_chars: 0
+    tool_schema_chars: 0
+    # Zero means complete/unlimited context.
+
+output_root: outputs
+
+resources:
+  enabled: true
+  sample_interval_seconds: 0.2
+  gpu_sampling: true
+  gpu_index: ${RECTIFYFLOW_GPU_INDEX}
+
+logging:
+  level: INFO
+  save_raw_cloud_events: true
+  save_plan_versions: true
+  save_step_results: true
